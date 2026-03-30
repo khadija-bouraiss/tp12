@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Authentification</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="login-container">
+    <h2>Authentification</h2>
+    <div class="form-group">
+        <label>Nom d'utilisateur</label>
+        <input type="text" id="username" placeholder="Entrez votre login">
+    </div>
+    <div class="form-group">
+        <label>Mot de passe</label>
+        <input type="password" id="password" placeholder="••••••••">
+    </div>
+    <button onclick="handleLogin()">Se connecter</button>
+</div>
+
+<script>
+    async function handleLogin() {
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+
+        try {
+            const response = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                localStorage.setItem('jwt_token', data.token);
+                alert("Succès ! Redirection...");
+                // window.location.href = "/dashboard.html";
+            } else {
+                alert("Erreur: Identifiants invalides");
+            }
+        } catch (err) {
+            alert("Impossible de contacter le serveur.");
+        }
+    }
+</script>
+</body>
+</html>
